@@ -5,6 +5,8 @@ export const ROUTES = {
   voice: "/ai-voice",
   voiceUseCase: "/ai-voice/use-cases/:slug",
   solutions: "/#solutions",
+  features: "/#features",
+  learn: "/#learn",
   integrations: "/#integrations",
   faq: "/#faq",
 };

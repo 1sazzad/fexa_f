@@ -36,8 +36,7 @@ header.fx-navbar::before { content: none; }
   font-weight: 700;
   color: var(--fexa-text);
 }
-.fx-nav-brand img { width: auto; height: 30px; max-width: 112px; object-fit: contain; }
-.fx-nav-brand span { white-space: nowrap; }
+.fx-nav-brand img { width: auto; height: 30px; max-width: 150px; object-fit: contain; }
 .fx-nav-toggle {
   display: inline-grid;
   place-items: center;
@@ -108,8 +107,7 @@ header.fx-navbar::before { content: none; }
 .fx-nav-mobile-links { display: grid; margin-block: 12px; padding-top: 8px; border-top: 1px solid var(--fexa-border); }
 .fx-nav-mobile .fx-nav-actions .fx-button { width: 100%; }
 @media (max-width: 359px) {
-  .fx-nav-brand span { font-size: 13px; }
-  .fx-nav-brand img { max-width: 86px; }
+  .fx-nav-brand img { max-width: 120px; }
   .fx-nav-mobile { padding: 12px; }
 }
 @media (min-width: 600px) and (max-width: 1359px) {

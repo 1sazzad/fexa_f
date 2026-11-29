@@ -4,10 +4,10 @@ import { ROUTES } from "./routes";
 // Share destinations across desktop and mobile navigation.
 export const NAV_LINKS = [
   { label: "Solutions", to: ROUTES.solutions },
-  { label: "Features", to: ROUTES.solutions },
+  { label: "Features", to: ROUTES.features },
   { label: "Integrations", to: ROUTES.integrations },
   { label: "Pricing" },
-  { label: "Learn", to: ROUTES.faq },
+  { label: "Learn", to: ROUTES.learn },
   { label: "FAQ", to: ROUTES.faq },
 ];
 

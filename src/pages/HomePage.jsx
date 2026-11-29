@@ -18,10 +18,10 @@ export default function HomePage() {
         <Hero />
         <LogoStrip />
         <GlobeSection />
-        <ActionSection />
+        <div id="learn" className="scroll-mt-28"><ActionSection /></div>
         <ProblemSection />
         <div id="solutions" className="scroll-mt-28"><ProductsSection /></div>
-        <GrowSection />
+        <div id="features" className="scroll-mt-28"><GrowSection /></div>
         <div id="integrations" className="scroll-mt-28"><IntegrationsSection /></div>
         <TestimonialsSection />
         <div id="faq" className="scroll-mt-28"><FaqSection /></div>
