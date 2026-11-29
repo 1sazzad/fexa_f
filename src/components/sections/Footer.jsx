@@ -1,64 +1,36 @@
+import { Link } from "react-router-dom";
 import { Bot } from "lucide-react";
-import FacebookIcon from "../icons/FacebookIcon";
-import LinkedinIcon from "../icons/LinkedinIcon";
-import TwitterIcon from "../icons/TwitterIcon";
-import YoutubeIcon from "../icons/YoutubeIcon";
+import { ROUTES } from "../../config/routes";
 
-const FOOTER_COLS = {
-  Product: ["AI Chat", "AI Recruiter", "AI Voice", "AI Solutions", "Integrations"],
-  Company: ["About", "Careers", "Blog", "Contact"],
-  Resources: ["Help Center", "Documentation", "Case Studies", "Pricing"],
-};
+const GROUPS = [
+  { title: "Product", links: [["AI Chat", ROUTES.chat], ["AI Voice", ROUTES.voice], ["AI Solutions", ROUTES.solutions]] },
+  { title: "Resources", links: [["Integrations", ROUTES.integrations], ["Frequently asked questions", ROUTES.faq]] },
+];
 
-
-function Footer() {
+export default function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-slate-950 pt-14">
+    <footer className="border-t border-slate-200 bg-white pt-14">
       <div className="mx-auto grid max-w-6xl grid-cols-2 gap-10 px-6 pb-10 sm:grid-cols-4">
-        <div className="col-span-2 sm:col-span-1">
-          <div className="flex items-center gap-2">
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-400 text-slate-950">
-              <Bot size={14} />
-            </span>
+        <div className="col-span-2">
+          <Link to={ROUTES.home} className="flex items-center gap-2">
+            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-400 text-slate-950"><Bot size={14} /></span>
             <span className="text-base font-bold text-slate-900">Fexa Agent</span>
-          </div>
-          <p className="mt-3 max-w-[200px] text-xs leading-relaxed text-slate-500">
-            AI agents for modern businesses. Automate. Engage. Grow.
-          </p>
-          <div className="mt-4 flex gap-3 text-slate-500">
-            {[LinkedinIcon, FacebookIcon, TwitterIcon, YoutubeIcon].map((Icon, i) => (
-              <a key={i} href="#" className="transition-colors hover:text-emerald-700">
-                <Icon size={16} />
-              </a>
-            ))}
-          </div>
+          </Link>
+          <p className="mt-3 max-w-xs text-sm text-slate-600">AI agents for modern businesses. Automate. Engage. Grow.</p>
         </div>
-
-        {Object.entries(FOOTER_COLS).map(([col, links]) => (
-          <div key={col}>
-            <div className="mb-4 text-xs font-semibold text-slate-900">{col}</div>
+        {/* Publish only destinations that are available. */}
+        {GROUPS.map(({ title, links }) => (
+          <div key={title}>
+            <h2 className="mb-4 text-sm font-semibold text-slate-900">{title}</h2>
             <ul className="flex flex-col gap-2.5">
-              {links.map((l) => (
-                <li key={l}>
-                  <a href="#" className="text-xs text-slate-500 transition-colors hover:text-emerald-700">
-                    {l}
-                  </a>
-                </li>
+              {links.map(([label, to]) => (
+                <li key={label}><Link to={to} className="text-sm text-slate-600 hover:text-emerald-700">{label}</Link></li>
               ))}
             </ul>
           </div>
         ))}
       </div>
-
-      <div className="border-t border-white/10 px-6 py-6 text-center text-xs text-slate-600">
-        © 2026 Fexa Agent. All rights reserved.
-      </div>
+      <div className="border-t border-slate-200 px-6 py-6 text-center text-xs text-slate-600">© {new Date().getFullYear()} Fexa Agent. All rights reserved.</div>
     </footer>
   );
 }
-
-/* ----------------------------------------------------------------------- */
-/*  App                                                                       */
-/* ----------------------------------------------------------------------- */
-
-export default Footer;
