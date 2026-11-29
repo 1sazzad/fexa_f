@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import useDemoCycle from "../../hooks/useDemoCycle";
 import { BarChart3, Bell, Bot, Clock, Inbox, MessageCircle, Puzzle, Search, Settings, ShoppingBag, Users } from "lucide-react";
 import FacebookIcon from "../icons/FacebookIcon";
 import InstagramIcon from "../icons/InstagramIcon";
@@ -14,15 +14,11 @@ const CHANNELS = ["All", "Facebook", "Instagram", "WhatsApp", "Messenger", "Webs
 const CHANNEL_ICONS = [FacebookIcon, InstagramIcon, MessageCircle, MessageCircle];
 
 function DashboardMock() {
-  const [step, setStep] = useState(0);
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = setInterval(() => setStep((s) => (s + 1) % 4), 1600);
-    return () => clearInterval(id);
-  }, []);
+  const [step, previewRef] = useDemoCycle(4, 1600);
 
   return (
     <div
+      ref={previewRef}
       className="relative mx-auto mt-10 max-w-6xl overflow-hidden rounded-2xl border border-white/10 bg-white shadow-[0_40px_120px_-40px_rgba(16,185,129,0.35)]"
     >
       <div className="grid grid-cols-[44px_minmax(0,1fr)] sm:grid-cols-[190px_minmax(0,1fr)]">

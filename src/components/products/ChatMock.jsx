@@ -2,12 +2,12 @@ import { ArrowRight, Bot, Check, MessageCircle } from "lucide-react";
 import useDemoCycle from "../../hooks/useDemoCycle";
 
 export default function ChatMock() {
-  const step = useDemoCycle(4, 1800);
+  const [step, previewRef] = useDemoCycle(4, 1800);
 
 
 
   return (
-    <div className="relative mx-auto w-full max-w-[390px]">
+    <div ref={previewRef} className="relative mx-auto w-full max-w-[390px]">
       {/* Main browser/chat window */}
       <div className="overflow-hidden rounded-[24px] border border-white/10 bg-white shadow-2xl">
         {/* Header */}

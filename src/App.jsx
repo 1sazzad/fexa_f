@@ -1,9 +1,10 @@
+import { lazy, Suspense } from "react";
 import { HashRouter, Routes, Route, useParams } from "react-router-dom";
 import Navbar from "./components/navbar/Navbar";
 import HomePage from "./pages/HomePage";
-import AIChatPage from "./components/pages/AIChatPage";
-import AIVoicePage from "./components/ai-voice/AIVoicePage";
-import UseCaseDetail from "./components/ai-voice/components/UseCaseDetail";
+const AIChatPage = lazy(() => import("./components/pages/AIChatPage"));
+const AIVoicePage = lazy(() => import("./components/ai-voice/AIVoicePage"));
+const UseCaseDetail = lazy(() => import("./components/ai-voice/components/UseCaseDetail"));
 import TestimonialsSection from "./components/sections/TestimonialsSection";
 import FaqSection from "./components/sections/FaqSection";
 import FinalCta from "./components/sections/FinalCta";
@@ -33,9 +34,10 @@ function VoiceUseCasePage() {
 export default function App() {
   return (
     <HashRouter>
-      <RouteScroll />
       <div className="min-h-screen bg-white font-sans text-slate-900 antialiased">
         <Navbar />
+        <Suspense fallback={<div className="mx-auto flex min-h-[55vh] items-center justify-center px-6 pt-28 text-slate-600" role="status">Loading page…</div>}>
+        <RouteScroll />
         <Routes>
           <Route path={ROUTES.home} element={<HomePage />} />
           <Route path={ROUTES.chat} element={<ChatPage />} />
@@ -43,6 +45,7 @@ export default function App() {
           <Route path={ROUTES.voiceUseCase} element={<VoiceUseCasePage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
+        </Suspense>
       </div>
     </HashRouter>
   );

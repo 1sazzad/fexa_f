@@ -2,12 +2,13 @@ import { MessageCircle, Phone, Zap } from "lucide-react";
 import useDemoCycle from "../../hooks/useDemoCycle";
 
 export default function VoiceMock() {
-  const active = useDemoCycle(2, 2200) === 0;
+  const [step, previewRef] = useDemoCycle(2, 2200);
+  const active = step === 0;
 
 
 
   return (
-    <div className="relative mx-auto w-full max-w-[390px]">
+    <div ref={previewRef} className="relative mx-auto w-full max-w-[390px]">
       <div className="relative overflow-hidden rounded-[24px] border border-white/10 bg-white shadow-2xl">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3">

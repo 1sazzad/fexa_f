@@ -1,0 +1,13 @@
+/* Keep the globe section usable when WebGL is unavailable. */
+.fx-globe-surface[data-globe-ready="false"]::before {
+  content: "";
+  position: absolute;
+  width: min(1100px, 150vw);
+  aspect-ratio: 1;
+  top: 25%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 18%, #c1e6f7, #447c9f 45%, #172c49 75%);
+  box-shadow: 0 -8px 35px #91c6e899;
+}

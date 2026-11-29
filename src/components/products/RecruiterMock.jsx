@@ -2,7 +2,7 @@ import { Bot, Check, FileText, MessageCircle, Phone, Sparkles } from "lucide-rea
 import useDemoCycle from "../../hooks/useDemoCycle";
 
 export default function RecruiterMock() {
-  const stage = useDemoCycle(8, 1500);
+  const [stage, previewRef] = useDemoCycle(8, 1500);
 
   /*
     Recruiter workflow:
@@ -70,7 +70,7 @@ export default function RecruiterMock() {
       : "—";
 
   return (
-    <div className="relative mx-auto w-full max-w-[400px]">
+    <div ref={previewRef} className="relative mx-auto w-full max-w-[400px]">
 
       {/* ================================================================
           MAIN RECRUITER DASHBOARD
