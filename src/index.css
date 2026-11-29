@@ -6,23 +6,7 @@
    FEXA AGENT — PREMIUM WHITE / EMERALD THEME
    ========================================================= */
 
-:root {
-  color-scheme: light;
-  --fexa-bg: #ffffff;
-  --fexa-bg-2: #fcfdfd;
-  --fexa-card: rgba(252, 253, 253, 0.84);
-  --fexa-card-soft: rgba(252, 253, 253, 0.7);
-
-  --fexa-green: #059669;
-  --fexa-green-bright: #10b981;
-  --fexa-green-soft: #34d399;
-
-  --fexa-text: #0f172a;
-  --fexa-muted: #64748b;
-
-  --fexa-border: rgba(15, 23, 42, 0.089);
-  --fexa-green-border: rgba(5, 150, 105, 0.216);
-}
+/* Shared theme values live in styles/tokens.css. */
 
 html {
   scroll-behavior: smooth;

@@ -1,39 +1,30 @@
 import { useEffect, useRef, useState } from "react";
 
-function Reveal({ children, className = "", delay = 0 }) {
+export default function Reveal({ children, className = "", delay = 0 }) {
   const ref = useRef(null);
-  const [visible, setVisible] = useState(false);
+  const [pending, setPending] = useState(false);
 
   useEffect(() => {
     const element = ref.current;
-    if (!element) return;
+    if (!element || !("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setVisible(entry.isIntersecting);
-      },
-      {
-        threshold: 0.2,
-        rootMargin: "0px 0px -50px 0px",
+    // Keep visible content readable and reveal below-fold content only once.
+    if (element.getBoundingClientRect().top < window.innerHeight) return;
+    setPending(true);
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setPending(false);
+        observer.disconnect();
       }
-    );
-
+    }, { threshold: 0 });
     observer.observe(element);
-
     return () => observer.disconnect();
   }, []);
 
   return (
-    <div
-      ref={ref}
-      className={`reveal-wave ${
-        visible ? "reveal-wave-visible" : ""
-      } ${className}`}
-      style={{ "--reveal-delay": `${delay}ms` }}
-    >
+    <div ref={ref} className={`fx-reveal ${className}`} data-pending={pending}
+      style={{ "--fx-reveal-delay": `${delay}ms` }}>
       {children}
     </div>
   );
 }
-
-export default Reveal;
