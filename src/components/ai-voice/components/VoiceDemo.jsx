@@ -1,3 +1,4 @@
+import { publicAsset } from "../../../config/assets";
 import React, { useRef, useState } from "react";
 import { Play, Pause } from "lucide-react";
 import VoiceSectionTitle from "./VoiceSectionTitle";
@@ -9,8 +10,8 @@ import VoiceWidget from "./VoiceWidget";
    File ta public/videos/ folder-e rakhun.
    Khali "" rakhle ager VoiceWidget demo dekhabe.
    ========================================================= */
-const DEMO_VIDEO = "/videos/ecommerce.mp4";                       // e.g. "/videos/ai-voice-demo.mp4"
-const DEMO_POSTER = "/images/usecases/ecommerce.png";                      // optional, e.g. "/videos/ai-voice-poster.jpg"
+const DEMO_VIDEO = publicAsset("videos/ecommerce.mp4");                       // e.g. "/videos/ai-voice-demo.mp4"
+const DEMO_POSTER = publicAsset("images/usecases/ecommerce.png");                      // optional, e.g. "/videos/ai-voice-poster.jpg"
 
 const VoiceDemo = () => {
   const videoRef = useRef(null);

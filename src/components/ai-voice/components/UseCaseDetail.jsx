@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import React, { useEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
@@ -75,9 +76,9 @@ const UseCaseDetail = ({ slug }) => {
             <span>Use case</span>
             <strong>not found</strong>
           </h1>
-          <a href="/ai-voice" className="ucd-back">
+          <Link to="/ai-voice" className="ucd-back">
             <ArrowLeft size={16} /> Back to Use Cases
-          </a>
+          </Link>
         </section>
       </main>
     );
@@ -90,9 +91,9 @@ const UseCaseDetail = ({ slug }) => {
       {/* 1. HERO */}
       <section className="ucd-hero">
         <div className="ucd-hero-text">
-          <a href="/ai-voice" className="ucd-back">
+          <Link to="/ai-voice" className="ucd-back">
             <ArrowLeft size={16} /> Back to Use Cases
-          </a>
+          </Link>
 
           <span className="eyebrow-light">
             <span className="eyebrow-light-content">{title}</span>
@@ -106,10 +107,10 @@ const UseCaseDetail = ({ slug }) => {
           <p className="ucd-sub">{demo.text}</p>
 
           <div className="voice-hero-actions">
-            <a href="#ucd-demo" className="voice-primary-btn">Try Live Demo</a>
-            <a href="#ucd-demo" className="voice-secondary-btn">
+            <Link to="#ucd-demo" className="voice-primary-btn">Try Live Demo</Link>
+            <Link to="#ucd-demo" className="voice-secondary-btn">
               Explore what&rsquo;s possible
-            </a>
+            </Link>
           </div>
 
           <div className="voice-hero-checks">

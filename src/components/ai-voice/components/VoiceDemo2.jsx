@@ -1,3 +1,4 @@
+import { publicAsset } from "../../../config/assets";
 import React, { useEffect, useRef, useState } from "react";
 import {
   Mic,
@@ -149,7 +150,7 @@ const VoiceDemo2 = ({ demo, slug }) => {
         observations: step.observation ? [...s.observations, step.observation].slice(-3) : s.observations,
         tools: step.tool ? [...s.tools, step.tool].slice(-3) : s.tools,
       }));
-      await speak(step.text, step.who, `/audio/${slug}/${i + 1}.mp3`);
+      await speak(step.text, step.who, publicAsset(`audio/${slug}/${i + 1}.mp3`));
       if (runRef.current !== id) return;
       setSpeaking(null);
       await sleep(600);
