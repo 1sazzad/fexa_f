@@ -14,12 +14,14 @@ import {
   X,
 } from "lucide-react";
 
-import PrimaryButton from "../common/PrimaryButton";
+import SalesButton from "../common/SalesButton";
+import { ROUTES } from "../../config/routes";
 const LOGO_SRC = "/images/logo.png";
 const LOGO_MODE = "icon";
 const LOGO_HEIGHT = 28;
 
-const NAV_LINKS = ["Solutions", "Features", "Pricing", "Learn"];
+const NAV_LINKS = ["Solutions", "Features", "Learn"];
+const NAV_DESTINATIONS = { Solutions: ROUTES.solutions, Features: ROUTES.solutions, Learn: ROUTES.faq };
 
 const PLATFORM_MAIN = [
   {
@@ -278,10 +280,10 @@ function Navbar() {
   key={item.title}
   href={
     item.title === "AI Chat"
-      ? "/ai-chat"
+      ? ROUTES.chat
       : item.title === "AI Voice"
-        ? "/ai-voice"
-        : "#"
+        ? ROUTES.voice
+        : ROUTES.solutions
   }
   className="platform-agent-item"
   onClick={() => {
@@ -324,7 +326,7 @@ function Navbar() {
             {NAV_LINKS.map((link) => (
               <a
                 key={link}
-                href="#"
+                href={NAV_DESTINATIONS[link]}
                 className="navbar-nav-link group"
               >
                 {link}
@@ -347,10 +349,10 @@ function Navbar() {
               Sign in
             </a>
 
-            <PrimaryButton className="navbar-demo-button !px-5 !py-2.5 text-[11px]">
+            <SalesButton className="navbar-demo-button !px-5 !py-2.5 text-[11px]">
               Book a Demo
               <ArrowRight size={13} />
-            </PrimaryButton>
+            </SalesButton>
           </div>
 
           {/* =================================================
@@ -454,10 +456,10 @@ function Navbar() {
                     key={item.title}
                      href={
     item.title === "AI Chat"
-      ? "/ai-chat"
+      ? ROUTES.chat
       : item.title === "AI Voice"
-        ? "/ai-voice"
-        : "#"
+        ? ROUTES.voice
+        : ROUTES.solutions
   }
                     onClick={closeMenus}
                     className="mobile-agent-item"
@@ -477,7 +479,7 @@ function Navbar() {
               {NAV_LINKS.map((link) => (
                 <a
                   key={link}
-                  href="#"
+                  href={NAV_DESTINATIONS[link]}
                   onClick={closeMenus}
                 >
                   {link}
@@ -493,13 +495,13 @@ function Navbar() {
               Sign in
             </a>
 
-            <PrimaryButton
+            <SalesButton
               className="mt-3 w-full justify-center"
               onClick={closeMenus}
             >
               Book a Demo
               <ArrowRight size={14} />
-            </PrimaryButton>
+            </SalesButton>
           </div>
         </div>
       </header>

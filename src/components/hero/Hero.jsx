@@ -3,7 +3,8 @@ import { STATS } from "../../data/stats";
 import Reveal from "../common/Reveal";
 import CountUp from "../common/CountUp";
 import Eyebrow from "../common/Eyebrow";
-import PrimaryButton from "../common/PrimaryButton";
+import SalesButton from "../common/SalesButton";
+import { ROUTES } from "../../config/routes";
 import GhostButton from "../common/GhostButton";
 import Scribble from "../common/Scribble";
 import DashboardMock from "./DashboardMock";
@@ -34,10 +35,10 @@ function Hero() {
         </Reveal>
         <Reveal delay={300}>
           <div className="relative mt-8 flex flex-wrap items-center justify-center gap-4">
-            <PrimaryButton>
+            <SalesButton>
               Book a Demo <ArrowRight size={16} />
-            </PrimaryButton>
-            <GhostButton>Explore Solutions</GhostButton>
+            </SalesButton>
+            <GhostButton to={ROUTES.solutions}>Explore Solutions</GhostButton>
             <Scribble
               text="Less work, more growth"
               className="absolute -right-4 -top-16 hidden rotate-[-6deg] sm:block"

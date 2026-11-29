@@ -40,7 +40,7 @@ function FaqSection() {
                     (isOpen ? "border-emerald-400/40 bg-emerald-500/[0.05]" : "border-white/10 bg-slate-900/[0.025]")
                   }
                 >
-                  <button onClick={() => setOpen(isOpen ? -1 : i)} className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left">
+                  <button type="button" id={`faq-question-${i}`} aria-expanded={isOpen} aria-controls={`faq-answer-${i}`} onClick={() => setOpen(isOpen ? -1 : i)} className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left">
                     <span className="text-sm text-slate-900">{f.q}</span>
                     <span
                       className={
@@ -51,7 +51,7 @@ function FaqSection() {
                       {isOpen ? <Minus size={14} /> : <Plus size={14} />}
                     </span>
                   </button>
-                  <div className="grid transition-all duration-300" style={{ gridTemplateRows: isOpen ? "1fr" : "0fr" }}>
+                  <div id={`faq-answer-${i}`} role="region" aria-labelledby={`faq-question-${i}`} aria-hidden={!isOpen} className="grid transition-all duration-300" style={{ gridTemplateRows: isOpen ? "1fr" : "0fr" }}>
                     <div className="overflow-hidden">
                       <p className="px-5 pb-5 text-sm leading-relaxed text-slate-400">{f.a}</p>
                     </div>

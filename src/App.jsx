@@ -1,150 +1,49 @@
+import { BrowserRouter, Routes, Route, useParams } from "react-router-dom";
 import Navbar from "./components/navbar/Navbar";
-import Hero from "./components/hero/Hero";
-import LogoStrip from "./components/sections/LogoStrip";
-import GlobeSection from "./components/sections/GlobeSection";
-import ActionSection from "./components/sections/ActionSection";
-import ProblemSection from "./components/sections/ProblemSection";
-import ProductsSection from "./components/sections/ProductsSection";
-import GrowSection from "./components/sections/GrowSection";
-import IntegrationsSection from "./components/sections/IntegrationsSection";
+import HomePage from "./pages/HomePage";
+import AIChatPage from "./components/pages/AIChatPage";
+import AIVoicePage from "./components/ai-voice/AIVoicePage";
+import UseCaseDetail from "./components/ai-voice/components/UseCaseDetail";
 import TestimonialsSection from "./components/sections/TestimonialsSection";
 import FaqSection from "./components/sections/FaqSection";
 import FinalCta from "./components/sections/FinalCta";
 import Footer from "./components/sections/Footer";
-import Never from "./components/sections/never";
+import NotFoundPage from "./pages/NotFoundPage";
+import RouteScroll from "./components/common/RouteScroll";
+import { ROUTES } from "./config/routes";
+import "./styles/animations.css";
 
-import AIChatPage from "./components/pages/AIChatPage";
-import AIVoicePage from "./components/ai-voice/AIVoicePage";
+function ChatPage() {
+  return (
+    <>
+      <AIChatPage />
+      <TestimonialsSection />
+      <FaqSection />
+      <FinalCta />
+      <Footer />
+    </>
+  );
+}
 
-// ADDED 1: use case detail page import
-import UseCaseDetail from "./components/ai-voice/components/UseCaseDetail";
+function VoiceUseCasePage() {
+  const { slug } = useParams();
+  return <UseCaseDetail slug={slug} />;
+}
 
 export default function App() {
-  const path = window.location.pathname;
-
-  const isAIChatPage = path === "/ai-chat";
-  const isAIVoicePage = path === "/ai-voice";
-
-  // ADDED 2: /ai-voice/use-cases/some-slug  ->  slug ber kore
-  const useCaseMatch = path.match(/^\/ai-voice\/use-cases\/([^/]+)\/?$/);
-  const useCaseSlug = useCaseMatch ? useCaseMatch[1] : null;
-
   return (
-    <div className="min-h-screen bg-slate-950 font-sans text-white antialiased">
-      <style>{`
-        @keyframes floaty {
-          0%, 100% {
-            transform: translateY(0px);
-          }
-          50% {
-            transform: translateY(-10px);
-          }
-        }
-
-        @keyframes pulseGlow {
-          0%, 100% {
-            opacity: 0.6;
-            transform: scale(1);
-          }
-
-          50% {
-            opacity: 1;
-            transform: scale(1.08);
-          }
-        }
-
-        @keyframes fadeSlide {
-          from {
-            opacity: 0;
-            transform: translateY(10px);
-          }
-
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-
-        @keyframes ringPulse {
-          0% {
-            transform: scale(0.6);
-            opacity: 0.9;
-          }
-
-          100% {
-            transform: scale(1.7);
-            opacity: 0;
-          }
-        }
-
-        @keyframes wave {
-          0%, 100% {
-            transform: scaleY(0.4);
-          }
-
-          50% {
-            transform: scaleY(1);
-          }
-        }
-
-        @keyframes panGrid {
-          0% {
-            background-position: 0 0;
-          }
-
-          100% {
-            background-position: 260px 260px;
-          }
-        }
-
-        @keyframes spinSlow {
-          from {
-            transform: translate(-50%, -50%) rotate(0deg);
-          }
-
-          to {
-            transform: translate(-50%, -50%) rotate(360deg);
-          }
-        }
-      `}</style>
-
-      <Navbar />
-
-      {/* ADDED 3: use case detail page sobar age check hobe */}
-      {useCaseSlug ? (
-        <UseCaseDetail slug={useCaseSlug} />
-      ) : isAIVoicePage ? (
-        <AIVoicePage />
-      ) : isAIChatPage ? (
-        <>
-          <AIChatPage />
-
-          <TestimonialsSection />
-
-          <FaqSection />
-
-          <FinalCta />
-
-          <Never />
-
-          <Footer />
-        </>
-      ) : (
-        <>
-          <Hero />
-          <LogoStrip />
-          <GlobeSection />
-          <ActionSection />
-          <ProblemSection />
-          <ProductsSection />
-          <GrowSection />
-          <IntegrationsSection />
-          <TestimonialsSection />
-          <FaqSection />
-          <FinalCta />
-          <Footer />
-        </>
-      )}
-    </div>
+    <BrowserRouter>
+      <RouteScroll />
+      <div className="min-h-screen bg-white font-sans text-slate-900 antialiased">
+        <Navbar />
+        <Routes>
+          <Route path={ROUTES.home} element={<HomePage />} />
+          <Route path={ROUTES.chat} element={<ChatPage />} />
+          <Route path={ROUTES.voice} element={<AIVoicePage />} />
+          <Route path={ROUTES.voiceUseCase} element={<VoiceUseCasePage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      </div>
+    </BrowserRouter>
   );
 }

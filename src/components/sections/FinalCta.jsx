@@ -1,8 +1,7 @@
 import { ArrowRight, Check } from "lucide-react";
 import Reveal from "../common/Reveal";
 import Eyebrow from "../common/Eyebrow";
-import PrimaryButton from "../common/PrimaryButton";
-import GhostButton from "../common/GhostButton";
+import SalesButton from "../common/SalesButton";
 
 function FinalCta() {
   return (
@@ -28,10 +27,10 @@ function FinalCta() {
               see the difference.
             </p>
             <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
-              <PrimaryButton>
+              <SalesButton>
                 Book a Demo <ArrowRight size={16} />
-              </PrimaryButton>
-              <GhostButton>Start Free Trial</GhostButton>
+              </SalesButton>
+              <SalesButton trial>Start Free Trial</SalesButton>
             </div>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-slate-500">
               <span className="flex items-center gap-1.5">

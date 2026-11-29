@@ -21,6 +21,8 @@ import {
 
 import Reveal from "../common/Reveal";
 import Eyebrow from "../common/Eyebrow";
+import { Link } from "react-router-dom";
+import { PRODUCT_ROUTES } from "../../config/routes";
 
 /* ==========================================================================
    PRODUCT DATA
@@ -1312,8 +1314,9 @@ function ProductsSection() {
                     </ul>
 
                     {/* Explore button */}
-                    <button
-                      type="button"
+                    {PRODUCT_ROUTES[product.tag] ? (
+                      <Link
+                      to={PRODUCT_ROUTES[product.tag]}
                       className="mt-7 inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-xs font-semibold transition-all duration-300 hover:-translate-y-0.5"
                       style={{
                         borderColor: `${product.color}45`,
@@ -1327,7 +1330,10 @@ function ProductsSection() {
                         size={13}
                         className="transition-transform duration-300 group-hover:translate-x-1"
                       />
-                    </button>
+                    </Link>
+                    ) : (
+                      <p className="mt-7 text-sm text-slate-600">Recruiter details coming soon</p>
+                    )}
                   </div>
 
                   {/* ======================================================
