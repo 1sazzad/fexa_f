@@ -1,0 +1,12 @@
+import { Link, useLocation } from "react-router-dom";
+import { NAV_LINKS } from "../../config/navigation";
+
+export default function NavLinks({ onNavigate }) {
+  const { pathname, hash } = useLocation();
+  return NAV_LINKS.map(({ label, to }) => (
+    <Link key={label} to={to} onClick={onNavigate} className="fx-nav-link"
+      aria-current={pathname + hash === to ? "location" : undefined}>
+      {label}
+    </Link>
+  ));
+}

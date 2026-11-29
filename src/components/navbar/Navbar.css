@@ -1,0 +1,139 @@
+/* Mobile-first navigation; desktop breakpoint matches useNavbar. */
+header.fx-navbar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 100;
+  padding: 10px clamp(8px, 3vw, 24px);
+  isolation: isolate;
+  pointer-events: none;
+}
+header.fx-navbar::before { content: none; }
+.fx-nav-shell, .fx-nav-mobile {
+  max-width: var(--fexa-container);
+  margin-inline: auto;
+  border: 1px solid var(--fexa-control-border);
+  background: white;
+  box-shadow: var(--fexa-shadow-card);
+  pointer-events: auto;
+}
+.fx-nav-shell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 64px;
+  padding: 8px 12px;
+  border-radius: var(--fexa-radius-button);
+}
+.fx-navbar[data-scrolled="true"] .fx-nav-shell { box-shadow: 0 12px 32px rgba(15, 23, 42, .12); }
+.fx-nav-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--fexa-text);
+}
+.fx-nav-brand img { width: auto; height: 30px; max-width: 112px; object-fit: contain; }
+.fx-nav-brand span { white-space: nowrap; }
+.fx-nav-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  color: var(--fexa-text);
+  background: var(--fexa-surface-soft);
+}
+.fx-nav-desktop, .fx-nav-desktop-actions { display: none; }
+.fx-nav-mobile {
+  margin-top: 8px;
+  border-radius: var(--fexa-radius-card);
+  max-height: calc(100vh - 94px);
+  max-height: calc(100dvh - 94px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 16px;
+}
+.fx-navbar [hidden] { display: none !important; }
+.fx-nav-platform { display: grid; gap: 16px; }
+.fx-nav-group { min-width: 0; }
+.fx-nav-group-title {
+  margin: 0 0 6px;
+  color: var(--fexa-ink-secondary);
+  font-size: 12px;
+  font-weight: 600;
+}
+.fx-nav-platform-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 8px;
+  border-radius: 12px;
+  color: var(--fexa-text);
+}
+.fx-nav-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  color: var(--fexa-brand-ink);
+  background: var(--fexa-surface-soft);
+}
+.fx-nav-copy { display: grid; gap: 2px; min-width: 0; flex: 1; overflow-wrap: anywhere; }
+.fx-nav-copy strong { font-size: 14px; font-weight: 600; }
+.fx-nav-copy small { font-size: 12px; color: var(--fexa-ink-secondary); line-height: 1.4; }
+.fx-nav-arrow { flex-shrink: 0; color: var(--fexa-brand-ink); }
+.fx-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  color: var(--fexa-text);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.fx-nav-link[aria-expanded="true"] svg { transform: rotate(180deg); }
+.fx-nav-link:hover, .fx-nav-platform-link:hover, .fx-nav-link[aria-current] { background: var(--fexa-surface-soft); color: var(--fexa-brand-ink); }
+.fx-navbar :is(a, button):focus-visible { outline: 3px solid var(--fexa-brand-ink); outline-offset: 2px; }
+.fx-nav-mobile-links { display: grid; margin-block: 12px; padding-top: 8px; border-top: 1px solid var(--fexa-border); }
+.fx-nav-mobile .fx-nav-actions .fx-button { width: 100%; }
+@media (max-width: 359px) {
+  .fx-nav-brand span { font-size: 13px; }
+  .fx-nav-brand img { max-width: 86px; }
+  .fx-nav-mobile { padding: 12px; }
+}
+@media (min-width: 600px) and (max-width: 1023px) {
+  .fx-nav-platform { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .fx-nav-shell { padding-inline: 18px 10px; }
+  .fx-nav-toggle, .fx-nav-mobile { display: none; }
+  .fx-nav-desktop { display: flex; align-items: center; gap: clamp(4px, 1vw, 18px); }
+  .fx-nav-desktop-actions { display: block; flex-shrink: 0; }
+  .fx-nav-disclosure { position: relative; }
+  .fx-nav-dropdown {
+    position: absolute;
+    top: calc(100% + 18px);
+    left: 50%;
+    transform: translateX(-35%);
+    width: min(560px, calc(100vw - 48px));
+    max-height: calc(100dvh - 100px);
+    overflow-y: auto;
+    padding: 18px;
+    border: 1px solid var(--fexa-control-border);
+    border-radius: var(--fexa-radius-card);
+    background: white;
+    box-shadow: var(--fexa-shadow-card);
+  }
+  .fx-nav-platform { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
