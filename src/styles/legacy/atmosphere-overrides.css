@@ -1,0 +1,330 @@
+/* =========================================================
+   FEXA — EXTRA EMERALD ATMOSPHERIC GLOW
+   ========================================================= */
+
+/* Overall page green atmosphere */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -5;
+
+  background:
+    radial-gradient(
+      ellipse 55% 32% at 50% 8%,
+      rgba(11, 203, 133, 0.055),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 38% 28% at 5% 42%,
+      rgba(11, 203, 133, 0.03),
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 38% 28% at 95% 58%,
+      rgba(11, 203, 133, 0.03),
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 45% 25% at 50% 92%,
+      rgba(16, 198, 131, 0.036),
+      transparent 72%
+    );
+
+  animation: fexaAmbientGlow 10s ease-in-out infinite alternate;
+}
+
+@keyframes fexaAmbientGlow {
+  0% {
+    opacity: 0.65;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+
+/* =========================================================
+   STRONGER SECTION GREEN ATMOSPHERE
+   ========================================================= */
+
+section::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+
+  left: 50%;
+  top: 18%;
+  width: 650px;
+  height: 260px;
+
+  transform: translateX(-50%);
+
+  background:
+    radial-gradient(
+      ellipse,
+      rgba(11, 203, 133, 0.041),
+      rgba(11, 203, 133, 0.014) 42%,
+      transparent 72%
+    );
+
+  filter: blur(55px);
+  opacity: 0.75;
+}
+
+
+/* =========================================================
+   STRONGER GREEN GLASS CARDS
+   ========================================================= */
+
+.bg-slate-900\/50,
+.bg-slate-900\/40 {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    0 18px 55px rgba(15, 23, 42, 0.06),
+    0 0 45px rgba(5, 150, 105, 0.016);
+}
+
+
+/* =========================================================
+   PREMIUM BUTTON — MORE GREEN GLOW
+   ========================================================= */
+
+.premium-button {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 8px 25px rgba(15, 23, 42, 0.054),
+    0 0 22px rgba(5, 150, 105, 0.032);
+}
+
+.premium-button:hover {
+  box-shadow:
+    0 0 20px rgba(5, 150, 105, 0.09),
+    0 0 55px rgba(5, 150, 105, 0.041),
+    0 12px 35px rgba(15, 23, 42, 0.075);
+}
+
+
+/* =========================================================
+   TESTIMONIAL SECTION — MORE EMERALD
+   ========================================================= */
+
+.testimonials-premium-section {
+  background:
+    radial-gradient(
+      ellipse 65% 45% at 50% 32%,
+      rgba(11, 203, 133, 0.066),
+      transparent 68%
+    ),
+    radial-gradient(
+      ellipse 45% 35% at 5% 70%,
+      rgba(11, 203, 133, 0.033),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 45% 35% at 95% 25%,
+      rgba(9, 179, 206, 0.025),
+      transparent 70%
+    ),
+    #ffffff;
+}
+
+
+/* Bigger glow behind testimonial area */
+.testimonial-carousel-glow {
+  width: 650px;
+  height: 340px;
+
+  background:
+    radial-gradient(
+      ellipse,
+      rgba(11, 203, 133, 0.105),
+      rgba(11, 203, 133, 0.033) 42%,
+      transparent 72%
+    );
+
+  filter: blur(45px);
+}
+
+
+/* =========================================================
+   FEATURED TESTIMONIAL CARD
+   ========================================================= */
+
+.testimonial-card {
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      rgba(11, 203, 133, 0.088),
+      transparent 48%
+    ),
+    radial-gradient(
+      circle at 10% 100%,
+      rgba(11, 203, 133, 0.03),
+      transparent 45%
+    ),
+    linear-gradient(
+      145deg,
+      #f6f8f8,
+      #fcfdfd
+    );
+
+  box-shadow:
+    0 30px 90px rgba(15, 23, 42, 0.105),
+    0 0 65px rgba(5, 150, 105, 0.032),
+    inset 0 1px 0 rgba(255, 255, 255, 0.48);
+}
+
+
+/* =========================================================
+   LOWER 3 TESTIMONIAL BOXES
+   ========================================================= */
+
+.testimonial-mini-card {
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      rgba(11, 203, 133, 0.058),
+      transparent 52%
+    ),
+    radial-gradient(
+      circle at 100% 100%,
+      rgba(11, 203, 133, 0.025),
+      transparent 45%
+    ),
+    linear-gradient(
+      145deg,
+      #f6f8f8,
+      rgba(252, 253, 253, 0.98)
+    );
+
+  border-color: rgba(5, 150, 105, 0.108);
+
+  box-shadow:
+    0 15px 45px rgba(15, 23, 42, 0.06),
+    0 0 35px rgba(5, 150, 105, 0.016),
+    inset 0 1px 0 rgba(255, 255, 255, 0.36);
+}
+
+.testimonial-mini-card:hover {
+  border-color: rgba(5, 150, 105, 0.27);
+
+  box-shadow:
+    0 0 35px rgba(5, 150, 105, 0.054),
+    0 0 80px rgba(5, 150, 105, 0.02),
+    0 25px 55px rgba(15, 23, 42, 0.09);
+}
+
+
+/* =========================================================
+   GREEN LIGHT INSIDE MINI CARDS
+   ========================================================= */
+
+.testimonial-mini-card::before {
+  width: 190px;
+  height: 190px;
+  right: -85px;
+  top: -90px;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(11, 203, 133, 0.077),
+      rgba(11, 203, 133, 0.019) 48%,
+      transparent 72%
+    );
+
+  filter: blur(25px);
+}
+
+
+/* =========================================================
+   ICON GLOW
+   ========================================================= */
+
+.testimonial-mini-icon {
+  border-color: rgba(5, 150, 105, 0.198);
+
+  background:
+    radial-gradient(
+      circle at 50% 30%,
+      rgba(11, 203, 133, 0.099),
+      rgba(11, 203, 133, 0.03)
+    );
+
+  box-shadow:
+    0 0 18px rgba(5, 150, 105, 0.036),
+    inset 0 0 18px rgba(5, 150, 105, 0.025);
+}
+
+
+/* =========================================================
+   LOWER TESTIMONIAL MARQUEE — GREEN AMBIENT LIGHT
+   ========================================================= */
+
+.testimonial-mini-slider::before {
+  content: "";
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+
+  width: 700px;
+  height: 180px;
+
+  transform: translate(-50%, -50%);
+
+  background:
+    radial-gradient(
+      ellipse,
+      rgba(11, 203, 133, 0.041),
+      transparent 70%
+    );
+
+  filter: blur(50px);
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   GREEN LINE UNDER MINI CARDS
+   ========================================================= */
+
+.testimonial-mini-line {
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(11, 203, 133, 0.22),
+      rgba(9, 179, 206, 0.11),
+      transparent
+    );
+}
+
+
+/* =========================================================
+   GLOWING STARS
+   ========================================================= */
+
+.testimonial-mini-stars svg {
+  filter:
+    drop-shadow(0 0 4px rgba(251, 191, 36, 0.45));
+}
+
+
+/* =========================================================
+   REDUCE MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  body::before {
+    animation: none;
+  }
+}
+
+

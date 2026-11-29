@@ -29,3 +29,9 @@
 - Preserve existing content, navigation options, sections and capabilities during refactoring. Obtain explicit approval before removing them.
 - Keep unavailable actions visible with clear status; never invent destinations or authentication functionality.
 - Configure public sign-in, demo and trial destinations using the documented Vite environment variables.
+
+## CSS organization
+
+- `index.css` is the Tailwind entry; `styles/tokens.css` contains shared values.
+- `styles/legacy/` contains the original theme, split by responsibility in its original cascade order. Keep the imports in `main.jsx` ordered; the atmosphere overrides intentionally follow the section styles.
+- New component-specific CSS lives beside its component, with scoped selectors. Do not remove legacy rules until their consumers and visual behavior are verified.

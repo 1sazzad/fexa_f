@@ -1,0 +1,470 @@
+
+/* =========================================================
+   FEXA AGENT — PREMIUM WHITE / EMERALD THEME
+   ========================================================= */
+
+/* Shared theme values live in styles/tokens.css. */
+
+html {
+  scroll-behavior: smooth;
+  background: var(--fexa-bg);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background:
+    radial-gradient(
+      ellipse 70% 35% at 50% 0%,
+      rgba(18, 180, 125, 0.072),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 45% 30% at 85% 30%,
+      rgba(9, 206, 148, 0.033),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 45% 30% at 10% 70%,
+      rgba(8, 182, 146, 0.028),
+      transparent 70%
+    ),
+    var(--fexa-bg);
+
+  color: var(--fexa-text);
+  font-family:
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+
+  overflow-x: hidden;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: rgba(11, 203, 133, 0.154);
+  color: #0f172a;
+}
+
+/* =========================================================
+   MAIN DARK BACKGROUND
+   ========================================================= */
+
+.bg-slate-950 {
+  background:
+    radial-gradient(
+      ellipse 75% 45% at 50% 0%,
+      rgba(13, 148, 105, 0.072),
+      transparent 68%
+    ),
+    radial-gradient(
+      ellipse 45% 35% at 0% 50%,
+      rgba(9, 206, 148, 0.019),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 45% 35% at 100% 75%,
+      rgba(9, 206, 152, 0.019),
+      transparent 70%
+    ),
+    #ffffff !important;
+}
+
+/* =========================================================
+   NAVBAR
+   ========================================================= */
+
+.sticky {
+  transition:
+    background-color 0.4s ease,
+    border-color 0.4s ease,
+    backdrop-filter 0.4s ease;
+}
+
+.bg-slate-950\/85 {
+  background:
+    linear-gradient(
+      180deg,
+      #ffffff,
+      rgba(255, 255, 255, 0.94)
+    ) !important;
+
+  border-color: rgba(15, 23, 42, 0.079) !important;
+  box-shadow:
+    0 10px 40px rgba(15, 23, 42, 0.066),
+    inset 0 -1px 0 rgba(5, 150, 105, 0.018);
+}
+
+/* =========================================================
+   EMERALD COLOR SYSTEM
+   ========================================================= */
+
+.text-emerald-400 {
+  color: var(--fexa-green) !important;
+}
+
+.text-emerald-300 {
+  color: #068458 !important;
+}
+
+.text-emerald-200 {
+  color: #06845c !important;
+}
+
+.bg-emerald-400 {
+  background: linear-gradient(
+    135deg,
+    #09dc9a 0%,
+    #14d18c 55%,
+    #10c985 100%
+  ) !important;
+}
+
+.bg-emerald-500 {
+  background-color: #10c985 !important;
+}
+
+.border-emerald-400 {
+  border-color: rgba(5, 150, 105, 0.45) !important;
+}
+
+.border-emerald-500 {
+  border-color: rgba(5, 150, 105, 0.315) !important;
+}
+
+/* =========================================================
+   HERO GLOW
+   ========================================================= */
+
+header {
+  position: relative;
+  isolation: isolate;
+}
+
+header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+
+  background:
+    radial-gradient(
+      ellipse 55% 30% at 50% 8%,
+      rgba(11, 203, 133, 0.088),
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 35% 30% at 12% 65%,
+      rgba(9, 206, 155, 0.039),
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 35% 30% at 88% 70%,
+      rgba(9, 206, 155, 0.033),
+      transparent 72%
+    );
+}
+
+/* =========================================================
+   BIG GREEN GLOW ELEMENTS
+   ========================================================= */
+
+.bg-emerald-500\/25 {
+  background: rgba(11, 203, 133, 0.105) !important;
+}
+
+.bg-emerald-500\/20 {
+  background: rgba(11, 203, 133, 0.077) !important;
+}
+
+.bg-emerald-900\/50 {
+  background:
+    radial-gradient(
+      circle at 50% 30%,
+      rgba(20, 160, 115, 0.143),
+      #fcfdfd 72%
+    ) !important;
+}
+
+.bg-emerald-900\/20 {
+  background:
+    radial-gradient(
+      circle at 50% 20%,
+      rgba(20, 180, 125, 0.072),
+      rgba(252, 253, 253, 0.67) 75%
+    ) !important;
+}
+
+/* =========================================================
+   GLASS CARDS
+   ========================================================= */
+
+.bg-slate-900\/50 {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(246, 248, 248, 0.9),
+      rgba(252, 253, 253, 0.84)
+    ) !important;
+
+  border-color: rgba(15, 23, 42, 0.087) !important;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 18px 55px rgba(15, 23, 42, 0.048);
+}
+
+.bg-slate-900\/40 {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(246, 248, 248, 0.76),
+      rgba(252, 253, 253, 0.74)
+    ) !important;
+}
+
+.bg-slate-900 {
+  background-color: #fcfdfd !important;
+}
+
+/* =========================================================
+   CARD BORDERS
+   ========================================================= */
+
+.border-white\/10 {
+  border-color: rgba(15, 23, 42, 0.087) !important;
+}
+
+.border-white\/5 {
+  border-color: rgba(15, 23, 42, 0.07) !important;
+}
+
+.border-emerald-500\/20 {
+  border-color: rgba(5, 150, 105, 0.162) !important;
+}
+
+.border-emerald-400\/40 {
+  border-color: rgba(5, 150, 105, 0.342) !important;
+}
+
+.border-emerald-400\/50 {
+  border-color: rgba(5, 150, 105, 0.432) !important;
+}
+
+/* =========================================================
+   PREMIUM CARD HOVER
+   ========================================================= */
+
+.group:hover {
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.group:hover.border-emerald-400\/40 {
+  box-shadow:
+    0 0 0 1px rgba(5, 150, 105, 0.027),
+    0 20px 55px rgba(5, 150, 105, 0.032),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+
+/* =========================================================
+   BUTTON GLOW
+   ========================================================= */
+
+button.bg-emerald-400,
+a.bg-emerald-400 {
+  box-shadow:
+    0 8px 25px rgba(5, 150, 105, 0.063),
+    0 0 0 rgba(5, 150, 105, 0);
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    filter 0.25s ease;
+}
+
+button.bg-emerald-400:hover,
+a.bg-emerald-400:hover {
+  transform: translateY(-1px);
+
+  box-shadow:
+    0 12px 32px rgba(5, 150, 105, 0.099),
+    0 0 28px rgba(5, 150, 105, 0.036);
+
+  filter: brightness(1.06);
+}
+
+/* =========================================================
+   TEXT
+   ========================================================= */
+
+.text-slate-400 {
+  color: #64748b !important;
+}
+
+.text-slate-500 {
+  color: #708584 !important;
+}
+
+.text-slate-300 {
+  color: #334155 !important;
+}
+
+.text-white {
+  color: #0f172a !important;
+}
+
+/* =========================================================
+   DASHBOARD / MOCKUP GLOW
+   ========================================================= */
+
+[class*="shadow-[0_0_30px"] {
+  box-shadow:
+    0 0 25px rgba(5, 150, 105, 0.099),
+    0 0 65px rgba(5, 150, 105, 0.036) !important;
+}
+
+/* =========================================================
+   SUBTLE GLOW AROUND SECTIONS
+   ========================================================= */
+
+section {
+  position: relative;
+  isolation: isolate;
+}
+
+section.bg-slate-950::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+
+  background:
+    radial-gradient(
+      ellipse 50% 28% at 50% 0%,
+      rgba(18, 180, 125, 0.036),
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 30% 35% at 95% 55%,
+      rgba(9, 206, 148, 0.019),
+      transparent 70%
+    );
+}
+
+/* =========================================================
+   TESTIMONIAL / FAQ / CTA CARDS
+   ========================================================= */
+
+.rounded-2xl,
+.rounded-3xl {
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.rounded-2xl:hover {
+  border-color: rgba(5, 150, 105, 0.135);
+}
+
+/* =========================================================
+   FAQ
+   ========================================================= */
+
+details {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(252, 253, 253, 0.77),
+      rgba(252, 253, 253, 0.77)
+    );
+
+  border: 1px solid rgba(15, 23, 42, 0.079);
+}
+
+/* =========================================================
+   SCROLLBAR
+   ========================================================= */
+
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #ffffff;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(11, 203, 133, 0.154);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(11, 203, 133, 0.275);
+}
+
+/* =========================================================
+   ANIMATIONS
+   ========================================================= */
+
+@keyframes pulseGlow {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 768px) {
+  body {
+    background:
+      radial-gradient(
+        ellipse 90% 30% at 50% 0%,
+        rgba(18, 180, 125, 0.066),
+        transparent 72%
+      ),
+      #ffffff;
+  }
+
+  header::before {
+    background:
+      radial-gradient(
+        ellipse 80% 25% at 50% 5%,
+        rgba(11, 203, 133, 0.072),
+        transparent 72%
+      );
+  }
+}
+
+
+

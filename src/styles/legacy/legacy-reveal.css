@@ -1,0 +1,63 @@
+/* =========================================================
+   FEXA — SLOW & SMOOTH LEFT WAVE TITLE
+   ========================================================= */
+
+.reveal-wave {
+  opacity: 0;
+  transform: translateX(-70px);
+}
+
+.reveal-wave-visible {
+  opacity: 1;
+  transform: translateX(0);
+
+  transition:
+    opacity 1.2s ease,
+    transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Title wave */
+.reveal-wave-visible h1,
+.reveal-wave-visible h2,
+.reveal-wave-visible h3 {
+  animation:
+    fexaSmoothTitleWave
+    2.8s
+    cubic-bezier(0.16, 1, 0.3, 1)
+    var(--reveal-delay, 0ms)
+    both;
+
+  transform-origin: left center;
+}
+
+@keyframes fexaSmoothTitleWave {
+
+  0% {
+    opacity: 0;
+    transform: translateX(-80px) skewX(-6deg);
+  }
+
+  30% {
+    opacity: 1;
+    transform: translateX(18px) skewX(3deg);
+  }
+
+  50% {
+    transform: translateX(-8px) skewX(-1.8deg);
+  }
+
+  68% {
+    transform: translateX(4px) skewX(0.8deg);
+  }
+
+  84% {
+    transform: translateX(-2px) skewX(-0.3deg);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateX(0) skewX(0);
+  }
+}
+
+

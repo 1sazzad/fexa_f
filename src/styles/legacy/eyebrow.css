@@ -1,0 +1,170 @@
+/* =========================================================
+   PREMIUM EYEBROW — ANIMATED LIGHTING BORDER
+========================================================= */
+
+.eyebrow-light {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px;
+  border-radius: 999px;
+  overflow: hidden;
+
+  /* animated border light */
+  background: conic-gradient(
+    from 0deg,
+    rgba(11, 203, 133, 0.083),
+    rgba(11, 203, 133, 0.44),
+    #09dc9a,
+    rgba(9, 179, 206, 0.358),
+    rgba(11, 203, 133, 0.083),
+    rgba(11, 203, 133, 0.083)
+  );
+
+  animation: eyebrowBorderSpin 4s linear infinite;
+
+  box-shadow:
+    0 0 12px rgba(5, 150, 105, 0.036),
+    0 0 28px rgba(5, 150, 105, 0.018);
+}
+
+/* rotating light */
+@keyframes eyebrowBorderSpin {
+  from {
+    background: conic-gradient(
+      from 0deg,
+      rgba(11, 203, 133, 0.083),
+      rgba(11, 203, 133, 0.44),
+      #09dc9a,
+      rgba(9, 179, 206, 0.358),
+      rgba(11, 203, 133, 0.083)
+    );
+  }
+
+  to {
+    background: conic-gradient(
+      from 360deg,
+      rgba(11, 203, 133, 0.083),
+      rgba(11, 203, 133, 0.44),
+      #09dc9a,
+      rgba(9, 179, 206, 0.358),
+      rgba(11, 203, 133, 0.083)
+    );
+  }
+}
+
+/* actual label */
+.eyebrow-light-content {
+  position: relative;
+  z-index: 2;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  padding: 6px 11px;
+
+  border-radius: 999px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #f6f8f8,
+      #fcfdfd
+    );
+
+  border: 1px solid rgba(15, 23, 42, 0.065);
+
+  color: rgba(6, 132, 84, 0.9);
+
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    0 4px 18px rgba(15, 23, 42, 0.054);
+
+  transition:
+    color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+/* small green light dot */
+.eyebrow-light-content::before {
+  content: "";
+
+  width: 5px;
+  height: 5px;
+
+  flex: 0 0 auto;
+
+  border-radius: 50%;
+
+  background: #09dc9a;
+
+  box-shadow:
+    0 0 6px rgba(5, 150, 105, 0.405),
+    0 0 14px rgba(5, 150, 105, 0.225);
+
+  animation: eyebrowDotPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes eyebrowDotPulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.8);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+/* hover */
+.eyebrow-light:hover {
+  animation-duration: 2s;
+
+  box-shadow:
+    0 0 16px rgba(5, 150, 105, 0.081),
+    0 0 35px rgba(5, 150, 105, 0.036);
+}
+
+.eyebrow-light:hover .eyebrow-light-content {
+  color: #1e293b;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.56),
+    0 0 18px rgba(5, 150, 105, 0.036);
+
+  transform: translateY(-1px);
+}
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .eyebrow-light,
+  .eyebrow-light-content::before {
+    animation: none;
+  }
+}
+
+/* =========================================================
+   WHITE THEME - dark ink buttons keep white text
+   ========================================================= */
+
+.premium-button,
+.premium-button.text-white,
+.premium-button > * {
+  color: #ffffff !important;
+}
+
+

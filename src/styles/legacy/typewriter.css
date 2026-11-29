@@ -1,0 +1,27 @@
+/* =========================================================
+   TYPEWRITER CURSOR
+   ========================================================= */
+
+.typewriter-cursor {
+  display: inline-block;
+  margin-left: 3px;
+  font-weight: 400;
+
+  color: #06845d;
+
+  animation: typewriterCursorBlink 0.7s steps(1) infinite;
+}
+
+@keyframes typewriterCursorBlink {
+  0%,
+  45% {
+    opacity: 1;
+  }
+
+  46%,
+  100% {
+    opacity: 0;
+  }
+}
+
+

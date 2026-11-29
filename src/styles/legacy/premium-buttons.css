@@ -1,0 +1,131 @@
+/* =========================================================
+   FEXA PREMIUM BUTTON
+   Same animated border effect for ALL buttons
+   ========================================================= */
+
+.premium-button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  /* Dark glass background */
+  background:
+    linear-gradient(
+      145deg,
+      #16233a, #0b1424);
+
+  border: 1px solid rgba(5, 150, 105, 0.252);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 8px 25px rgba(15, 23, 42, 0.054);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+/* =========================================================
+   MOVING GREEN LIGHT
+   ========================================================= */
+
+.premium-button::before {
+  content: "";
+
+  position: absolute;
+  inset: -150%;
+
+  background: conic-gradient(
+    from 0deg,
+
+    transparent 0deg,
+    transparent 75deg,
+
+    rgba(11, 203, 133, 0.017) 95deg,
+    rgba(11, 203, 133, 0.138) 110deg,
+    rgba(12, 218, 142, 0.95) 125deg,
+    #09dca8 145deg,
+    rgba(11, 203, 133, 0.138) 165deg,
+
+    transparent 190deg,
+    transparent 360deg
+  );
+
+  animation: fexaPremiumBorder 3.5s linear infinite;
+
+  z-index: -2;
+}
+
+/* =========================================================
+   INNER DARK GLASS
+   ========================================================= */
+
+.premium-button::after {
+  content: "";
+
+  position: absolute;
+  inset: 1px;
+
+  border-radius: inherit;
+
+  background:
+    linear-gradient(
+      145deg,
+      #16233a, #0b1424);
+
+  box-shadow:
+    inset 0 0 18px rgba(5, 150, 105, 0.011);
+
+  z-index: -1;
+}
+
+/* Keep text/icons above the animation */
+
+.premium-button > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* =========================================================
+   ROTATING BORDER
+   ========================================================= */
+
+@keyframes fexaPremiumBorder {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================================
+   HOVER
+   ========================================================= */
+
+.premium-button:hover {
+  transform: translateY(-2px);
+
+  border-color: rgba(5, 150, 105, 0.45);
+
+  box-shadow:
+    0 0 18px rgba(5, 150, 105, 0.063),
+    0 0 45px rgba(5, 150, 105, 0.027),
+    0 12px 35px rgba(15, 23, 42, 0.075);
+}
+
+.premium-button:hover::before {
+  animation-duration: 1.8s;
+}
+
+/* =========================================================
+   ACTIVE / CLICK
+   ========================================================= */
+
+.premium-button:active {
+  transform: translateY(0) scale(0.97);
+}
+
+
