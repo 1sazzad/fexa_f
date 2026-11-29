@@ -1,16 +1,19 @@
-import { Grid2X2, Network, MessageSquare, Headphones, Users } from "lucide-react";
+import { Grid2X2, Network, Workflow, MessageSquare, Headphones, Users } from "lucide-react";
 import { ROUTES } from "./routes";
 
 // Share destinations across desktop and mobile navigation.
 export const NAV_LINKS = [
   { label: "Solutions", to: ROUTES.solutions },
+  { label: "Features", to: ROUTES.solutions },
   { label: "Integrations", to: ROUTES.integrations },
+  { label: "Learn", to: ROUTES.faq },
   { label: "FAQ", to: ROUTES.faq },
 ];
 
 export const PLATFORM_GROUPS = [
   { title: "Platform", links: [
     { label: "Overview", to: ROUTES.home, icon: Grid2X2, description: "Explore the Fexa platform" },
+    { label: "Playbooks", icon: Workflow, description: "Coming soon" },
     { label: "Integrations", to: ROUTES.integrations, icon: Network, description: "Connect your business tools" },
   ] },
   { title: "AI agents", links: [

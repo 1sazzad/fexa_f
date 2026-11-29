@@ -23,3 +23,9 @@
 - Keep interactive targets at least 44px where practical and support keyboard navigation and visible focus.
 - Check overflow, readable text, image scaling, and reduced motion before merging.
 - Work directly on `main` unless the repository owner explicitly requests a separate branch. Keep commits small and preserve automated deployment.
+
+## Feature preservation
+
+- Preserve existing content, navigation options, sections and capabilities during refactoring. Obtain explicit approval before removing them.
+- Keep unavailable actions visible with clear status; never invent destinations or authentication functionality.
+- Configure public sign-in, demo and trial destinations using the documented Vite environment variables.

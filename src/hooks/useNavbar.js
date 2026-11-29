@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 
-export const DESKTOP_NAV_QUERY = "(min-width: 1024px)";
+export const DESKTOP_NAV_QUERY = "(min-width: 1200px)";
 
 export default function useNavbar() {
   const [menu, setMenu] = useState(null);

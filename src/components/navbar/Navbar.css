@@ -112,10 +112,10 @@ header.fx-navbar::before { content: none; }
   .fx-nav-brand img { max-width: 86px; }
   .fx-nav-mobile { padding: 12px; }
 }
-@media (min-width: 600px) and (max-width: 1023px) {
+@media (min-width: 600px) and (max-width: 1199px) {
   .fx-nav-platform { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (min-width: 1024px) {
+@media (min-width: 1200px) {
   .fx-nav-shell { padding-inline: 18px 10px; }
   .fx-nav-toggle, .fx-nav-mobile { display: none; }
   .fx-nav-desktop { display: flex; align-items: center; gap: clamp(4px, 1vw, 18px); }
@@ -137,3 +137,19 @@ header.fx-navbar::before { content: none; }
   }
   .fx-nav-platform { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* Keep restored actions compact on desktop and full-width on touch screens. */
+.fx-nav-actions { display: grid; gap: 8px; }
+.fx-nav-availability { font-size: 12px; color: var(--fexa-ink-secondary); text-align: center; }
+.fx-nav-desktop-actions .fx-nav-actions { display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 6px; max-width: 260px; }
+.fx-nav-desktop-actions .fx-nav-actions .fx-button { padding-inline: 12px; white-space: nowrap; }
+.fx-nav-desktop-actions .fx-nav-availability { flex-basis: 100%; font-size: 10px; line-height: 1; }
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .fx-nav-desktop { gap: 2px; }
+  .fx-nav-desktop .fx-nav-link { padding-inline: 7px; font-size: 13px; }
+  .fx-nav-brand img { max-width: 85px; }
+  .fx-nav-desktop-actions .fx-button { font-size: 13px; }
+}
+
+.fx-nav-platform-link[aria-disabled="true"] { opacity: .75; cursor: default; }
+.fx-nav-platform-link[aria-disabled="true"]:hover { background: transparent; color: var(--fexa-text); }

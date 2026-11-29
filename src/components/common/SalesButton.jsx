@@ -11,7 +11,7 @@ export default function SalesButton({ trial = false, design = false, variant = "
     <Control {...props} {...styleProps} href={href || undefined} disabled={!href}
       className={className + (!href && !design ? " cursor-not-allowed opacity-60" : "")}
       title={!href ? "Not available yet" : undefined}>
-      {href ? children : trial ? "Free trial coming soon" : "Demo booking coming soon"}
+      {children}
     </Control>
   );
 }

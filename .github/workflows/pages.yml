@@ -20,6 +20,10 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+        env:
+          VITE_SIGN_IN_URL: ${{ vars.VITE_SIGN_IN_URL }}
+          VITE_DEMO_URL: ${{ vars.VITE_DEMO_URL }}
+          VITE_TRIAL_URL: ${{ vars.VITE_TRIAL_URL }}
       - name: Verify production entry
         run: |
           test -f dist/index.html

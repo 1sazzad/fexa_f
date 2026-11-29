@@ -16,3 +16,5 @@ export const PRODUCT_ROUTES = {
 
 export const SALES_URL = import.meta.env.VITE_DEMO_URL || "";
 export const TRIAL_URL = import.meta.env.VITE_TRIAL_URL || "";
+
+export const SIGN_IN_URL = import.meta.env.VITE_SIGN_IN_URL || "";
