@@ -1,0 +1,138 @@
+.product-card {
+          transition:
+            transform 500ms ease,
+            border-color 500ms ease,
+            box-shadow 500ms ease;
+        }
+
+        .product-card:hover {
+          transform: translateY(-5px);
+          border-color: rgba(15, 23, 42, 0.128);
+          box-shadow:
+            0 30px 80px rgba(15, 23, 42, 0.12),
+            0 0 70px
+              color-mix(
+                in srgb,
+                var(--product-color) 5%,
+                transparent
+              );
+        }
+
+        /* Particles */
+        @keyframes productParticle {
+          0%,
+          100% {
+            transform: translate3d(0, 0, 0);
+            opacity: 0.15;
+          }
+
+          50% {
+            transform: translate3d(18px, -25px, 0);
+            opacity: 0.7;
+          }
+        }
+
+        /* Social icons */
+        @keyframes socialFloat {
+          0%,
+          100% {
+            transform: translateY(0);
+          }
+
+          50% {
+            transform: translateY(-7px);
+          }
+        }
+
+        /* Data flow */
+        @keyframes dataFlow {
+          0% {
+            left: 5%;
+            opacity: 0;
+          }
+
+          10% {
+            opacity: 1;
+          }
+
+          90% {
+            opacity: 1;
+          }
+
+          100% {
+            left: 95%;
+            opacity: 0;
+          }
+        }
+
+        /* Mockup glow */
+        @keyframes mockGlow {
+          0%,
+          100% {
+            transform: scale(0.9);
+            opacity: 0.45;
+          }
+
+          50% {
+            transform: scale(1.12);
+            opacity: 0.9;
+          }
+        }
+
+        /* Floating badge */
+        @keyframes badgeFloat {
+          0%,
+          100% {
+            transform: translateY(0);
+          }
+
+          50% {
+            transform: translateY(-5px);
+          }
+        }
+
+        /* Border */
+        @keyframes borderSweep {
+          0% {
+            background-position: 200% 0;
+          }
+
+          100% {
+            background-position: -200% 0;
+          }
+        }
+
+        /* Voice bars */
+        @keyframes voiceBar {
+          0% {
+            transform: scaleY(0.55);
+          }
+
+          100% {
+            transform: scaleY(1);
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .product-card,
+          .product-mock {
+            transition: none;
+          }
+
+          .product-card:hover {
+            transform: none;
+          }
+        }
+
+/* Allow mockups to breathe on narrow screens without clipping badges. */
+.product-card .product-mock { margin-block: 24px 32px; min-width: 0; }
+.product-card .product-explore:focus-visible { outline: 3px solid var(--product-color); outline-offset: 3px; }
+.product-card .product-explore:disabled { cursor: not-allowed; }
+@media (max-width: 480px) {
+  .product-card .product-explore { width: 100%; }
+  .product-card .product-mock { margin-block: 20px 36px; }
+}
+@media (hover: none) { .product-card:hover, .product-card:hover .product-mock { transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  #products *, #products *::before, #products *::after { animation: none !important; transition: none !important; }
+}
