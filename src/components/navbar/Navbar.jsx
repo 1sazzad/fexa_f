@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+import { publicAsset } from "../../config/assets";
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
@@ -16,7 +18,7 @@ import {
 
 import SalesButton from "../common/SalesButton";
 import { ROUTES } from "../../config/routes";
-const LOGO_SRC = "/images/logo.png";
+const LOGO_SRC = publicAsset("images/logo.png");
 const LOGO_MODE = "icon";
 const LOGO_HEIGHT = 28;
 
@@ -132,8 +134,8 @@ function Navbar() {
               LOGO
           ================================================= */}
 
-          <a
-            href="/"
+          <Link
+            to={ROUTES.home}
             aria-label="Fexa Agents home"
             onClick={closeMenus}
             className="navbar-brand"
@@ -155,7 +157,7 @@ function Navbar() {
             {(!LOGO_SRC || LOGO_MODE === "full") && (
               <span className="navbar-brand-text">Fexa Agents</span>
             )}
-          </a>
+          </Link>
 
           {/* =================================================
               DESKTOP NAV
@@ -276,9 +278,9 @@ function Navbar() {
                       const Icon = item.icon;
 
                       return (
-                        <a
+                        <Link
   key={item.title}
-  href={
+  to={
     item.title === "AI Chat"
       ? ROUTES.chat
       : item.title === "AI Voice"
@@ -302,7 +304,7 @@ function Navbar() {
                             size={11}
                             className="platform-agent-arrow"
                           />
-                        </a>
+                        </Link>
                       );
                     })}
                   </div>
@@ -324,15 +326,15 @@ function Navbar() {
 
             {/* OTHER LINKS */}
             {NAV_LINKS.map((link) => (
-              <a
+              <Link
                 key={link}
-                href={NAV_DESTINATIONS[link]}
+                to={NAV_DESTINATIONS[link]}
                 className="navbar-nav-link group"
               >
                 {link}
 
                 <span className="navbar-link-line group-hover:w-full" />
-              </a>
+              </Link>
             ))}
           </nav>
 
@@ -452,9 +454,9 @@ function Navbar() {
                 const Icon = item.icon;
 
                 return (
-                  <a
+                  <Link
                     key={item.title}
-                     href={
+                     to={
     item.title === "AI Chat"
       ? ROUTES.chat
       : item.title === "AI Voice"
@@ -469,7 +471,7 @@ function Navbar() {
                     </span>
 
                     {item.title}
-                  </a>
+                  </Link>
                 );
               })}
             </div>
@@ -477,13 +479,13 @@ function Navbar() {
             {/* Links */}
             <div className="navbar-mobile-links">
               {NAV_LINKS.map((link) => (
-                <a
+                <Link
                   key={link}
-                  href={NAV_DESTINATIONS[link]}
+                  to={NAV_DESTINATIONS[link]}
                   onClick={closeMenus}
                 >
                   {link}
-                </a>
+                </Link>
               ))}
             </div>
 

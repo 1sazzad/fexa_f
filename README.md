@@ -43,3 +43,7 @@ npm run dev
 ```bash
 npm run build
 ```
+
+## GitHub Pages
+
+Select **GitHub Actions** under Settings → Pages → Source. The workflow builds pull requests and deploys the compiled `dist` folder from `main`. Hash routing supports refreshes without server rewrites. Public assets must use `publicAsset()`.

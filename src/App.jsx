@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, useParams } from "react-router-dom";
+import { HashRouter, Routes, Route, useParams } from "react-router-dom";
 import Navbar from "./components/navbar/Navbar";
 import HomePage from "./pages/HomePage";
 import AIChatPage from "./components/pages/AIChatPage";
@@ -32,7 +32,7 @@ function VoiceUseCasePage() {
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <HashRouter>
       <RouteScroll />
       <div className="min-h-screen bg-white font-sans text-slate-900 antialiased">
         <Navbar />
@@ -44,6 +44,6 @@ export default function App() {
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </div>
-    </BrowserRouter>
+    </HashRouter>
   );
 }

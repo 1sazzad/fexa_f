@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import React from "react";
 import VoiceSectionTitle from "./VoiceSectionTitle";
 import { useCases } from "../data/voiceData";
@@ -11,8 +12,8 @@ const UseCases = () => {
 
       <div className="usecases-grid">
         {useCases.map(({ slug, title, description, image }) => (
-          <a
-            href={`/ai-voice/use-cases/${slug}`}
+          <Link
+            to={`/ai-voice/use-cases/${slug}`}
             className="usecase-card"
             key={slug}
           >
@@ -24,7 +25,7 @@ const UseCases = () => {
               <h3>{title}</h3>
               <p>{description}</p>
             </div>
-          </a>
+          </Link>
         ))}
       </div>
 
