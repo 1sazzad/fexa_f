@@ -15,3 +15,11 @@
 - Keep legacy styling until its consumers are migrated; avoid global utility overrides in new CSS.
 - Use `Section`, `Container`, `SectionHeading`, `Card`, `Button` and `Accordion` before introducing new primitives.
 - Preserve accessible controls, reduced motion and honest unavailable states.
+
+## Responsive requirements
+
+- Use mobile-first layouts and fluid sizes; do not depend on fixed desktop widths.
+- Review 320, 375, 390, 768, 1024, 1440 and 1920px viewports, including landscape and touch input.
+- Keep interactive targets at least 44px where practical and support keyboard navigation and visible focus.
+- Check overflow, readable text, image scaling, and reduced motion before merging.
+- Work directly on `main` unless the repository owner explicitly requests a separate branch. Keep commits small and preserve automated deployment.

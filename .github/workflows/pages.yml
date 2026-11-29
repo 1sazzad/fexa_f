@@ -1,7 +1,7 @@
 name: Build and deploy Pages
 on:
   push:
-    branches: [main, refactor/frontend-foundation]
+    branches: [main]
   pull_request:
     branches: [main]
   workflow_dispatch:
