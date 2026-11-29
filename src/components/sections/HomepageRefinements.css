@@ -1,0 +1,42 @@
+/* Keep the existing diagrams readable at narrow widths. */
+@media (max-width: 767px) {
+  .fx-grow-section .integration-stage { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 12px; height: auto; }
+  .fx-grow-section .integration-column { position: static; width: auto; min-width: 0; gap: 12px; }
+  .fx-grow-section .integration-column-left { grid-column: 1; grid-row: 2; }
+  .fx-grow-section .integration-column-right { grid-column: 2; grid-row: 2; }
+  .fx-grow-section .integration-center { position: relative; grid-column: 1 / -1; grid-row: 1; inset: auto; width: 220px; height: 220px; margin: 0 auto; transform: none; }
+  .fx-grow-section .integration-connections { display: none; }
+  .fx-grow-section .integration-channel { min-height: 68px; gap: 8px; padding: 8px; }
+  .fx-grow-section .integration-channel-title { font-size: 12px; overflow-wrap: anywhere; }
+  .fx-grow-section .integration-channel-subtitle { font-size: 10px; overflow-wrap: anywhere; }
+  .fx-grow-section .integration-status-dot { flex-shrink: 0; }
+}
+@media (max-width: 359px) {
+  .fx-grow-section .integration-channel { flex-wrap: wrap; }
+}
+.fx-integration-section[data-paused="true"] .integration-marquee,
+.testimonials-premium-section[data-paused="true"] .testimonial-mini-track,
+.testimonials-premium-section[data-paused="true"] .testimonial-progress-fill { animation-play-state: paused; }
+.testimonial-dot { position: relative; width: 44px; height: 44px; background: transparent; box-shadow: none; }
+.testimonial-dot-active { width: 44px; background: transparent; box-shadow: none; }
+.testimonial-dot::after { content: ""; position: absolute; inset: 18px; border-radius: 99px; background: #94a3b8; }
+.testimonial-dot-active::after { inset-inline: 10px; background: var(--fexa-brand-ink); }
+.testimonial-arrow:focus-visible, .testimonial-dot:focus-visible { outline: 3px solid var(--fexa-brand-ink); outline-offset: 2px; }
+.testimonial-mini-text { font-size: 14px; }
+.testimonial-mini-slide { max-width: calc(100vw - 64px); min-width: min(300px, calc(100vw - 64px)); }
+@media (max-width: 768px) {
+  .testimonial-carousel-wrapper { height: auto; padding-bottom: 56px; }
+  .testimonial-carousel { position: relative; display: grid; overflow: visible; }
+  .testimonial-slide { grid-area: 1 / 1; position: relative; inset: auto; width: 100%; height: auto; transform: none; visibility: hidden; }
+  .testimonial-slide-active { visibility: visible; }
+  .testimonial-card { height: 100%; padding: 24px 16px; }
+  .testimonial-featured-text { font-size: 15px; }
+  .testimonial-arrow { display: flex; top: auto; bottom: 0; transform: none; }
+  .testimonial-arrow:hover { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fx-integration-section .integration-marquee-wrapper, .testimonial-mini-slider { mask-image: none; }
+  .fx-integration-section .integration-marquee, .testimonial-mini-track { animation: none !important; transform: none; flex-wrap: wrap; width: 100%; justify-content: center; }
+  .fx-integration-section .integration-logo-card[aria-hidden="true"], .testimonial-mini-slide[aria-hidden="true"] { display: none; }
+  .fx-grow-section .integration-particle { display: none; }
+}

@@ -1,0 +1,4 @@
+.fx-motion-controls { display: flex; justify-content: center; margin: 12px auto; }
+.fx-motion-toggle { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 14px; color: var(--fexa-brand-ink); font-size: 13px; border: 1px solid var(--fexa-control-border); border-radius: 999px; background: white; }
+.fx-motion-toggle:focus-visible { outline: 3px solid var(--fexa-brand-ink); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .fx-motion-controls { display: none; } }

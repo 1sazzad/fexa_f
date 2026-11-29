@@ -232,7 +232,7 @@ function ConnectionLines() {
 
 function GrowSection() {
   return (
-    <section className="relative overflow-hidden bg-slate-950 py-24">
+    <section className="fx-grow-section relative overflow-hidden bg-slate-950 fx-section">
       {/* BACKGROUND GLOW */}
 
       <div className="integration-bg-glow integration-bg-glow-left" />
@@ -265,7 +265,7 @@ function GrowSection() {
         {/* INTEGRATION VISUAL */}
 
         <Reveal delay={150}>
-          <div className="integration-stage mt-16">
+          <div className="integration-stage mt-10 sm:mt-16">
             <ConnectionLines />
 
             {/* LEFT */}

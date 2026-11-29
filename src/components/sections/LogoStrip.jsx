@@ -1,3 +1,6 @@
+import { useState } from "react";
+import MotionToggle from "../ui/MotionToggle";
+import "./LogoStrip.css";
 import Reveal from "../common/Reveal";
 import {
   SiShopify,
@@ -41,9 +44,9 @@ const BRANDS = [
   },
 ];
 
-function BrandItems({ prefix }) {
+function BrandItems({ prefix, duplicate = false }) {
   return (
-    <div className="flex shrink-0 items-center gap-12 px-6 sm:gap-16 sm:px-8">
+    <div aria-hidden={duplicate || undefined} className="flex shrink-0 items-center gap-12 px-6 sm:gap-16 sm:px-8">
       {BRANDS.map(({ name, Icon, color }) => (
         <div
           key={`${prefix}-${name}`}
@@ -71,8 +74,9 @@ function BrandItems({ prefix }) {
 }
 
 function LogoStrip() {
+  const [paused, setPaused] = useState(false);
   return (
-    <section className="border-t border-slate-900/5 bg-slate-950 py-10">
+    <section data-paused={paused} className="fx-logo-section border-t border-slate-900/5 bg-slate-950 py-10">
       <Reveal className="text-center">
         <p className="text-xs font-medium uppercase tracking-[0.18em] text-slate-600">
           Trusted by 2,000+ businesses worldwide
@@ -90,34 +94,13 @@ function LogoStrip() {
             <BrandItems prefix="first" />
 
             {/* Exact duplicate set */}
-            <BrandItems prefix="second" />
+            <BrandItems prefix="second" duplicate />
           </div>
         </div>
+        <MotionToggle paused={paused} onToggle={() => setPaused(value => !value)} label="brand logos" />
       </Reveal>
 
-      <style jsx>{`
-        .logo-marquee {
-          animation: logo-slide-right 18s linear infinite;
-          will-change: transform;
-        }
-
-        @keyframes logo-slide-right {
-          from {
-            transform: translateX(-50%);
-          }
-
-          to {
-            transform: translateX(0);
-          }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          .logo-marquee {
-            animation: none;
-            transform: translateX(0);
-          }
-        }
-      `}</style>
+      
     </section>
   );
 }

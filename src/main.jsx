@@ -4,9 +4,11 @@ import App from './App.jsx'
 import './styles/tokens.css'
 import './index.css'
 import './styles/design-system.css'
+import './components/sections/HomepageRefinements.css'
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <App />
   </React.StrictMode>,
 )
+

@@ -14,6 +14,8 @@ import {
 
 import { FaSlack } from "react-icons/fa";
 
+import { useState } from "react";
+import MotionToggle from "../ui/MotionToggle";
 import Reveal from "../common/Reveal";
 
 const INTEGRATIONS = [
@@ -79,12 +81,12 @@ const INTEGRATIONS = [
   },
 ];
 
-function IntegrationCard({ item }) {
+function IntegrationCard({ item, duplicate = false }) {
   const Icon = item.icon;
 
   return (
     <div
-      className="integration-logo-card"
+      className="integration-logo-card" aria-hidden={duplicate || undefined}
       style={{
         "--brand-color": item.color,
       }}
@@ -108,6 +110,7 @@ function IntegrationCard({ item }) {
 }
 
 function IntegrationsSection() {
+  const [paused, setPaused] = useState(false);
   /*
    * Duplicate the array so the marquee can loop seamlessly.
    */
@@ -118,7 +121,7 @@ function IntegrationsSection() {
   ];
 
   return (
-    <section className="relative overflow-hidden bg-slate-950 py-24">
+    <section className="fx-integration-section relative overflow-hidden bg-slate-950 fx-section" data-paused={paused}>
       {/* Background glow */}
 
       <div className="integration-marquee-glow integration-marquee-glow-1" />
@@ -145,6 +148,7 @@ function IntegrationsSection() {
         </Reveal>
       </div>
 
+      <MotionToggle paused={paused} onToggle={() => setPaused(value => !value)} label="integration logos" />
       {/* MARQUEE */}
 
       <Reveal delay={150}>
@@ -153,7 +157,7 @@ function IntegrationsSection() {
             {marqueeItems.map((item, index) => (
               <IntegrationCard
                 key={`${item.name}-${index}`}
-                item={item}
+                item={item} duplicate={index >= INTEGRATIONS.length}
               />
             ))}
           </div>

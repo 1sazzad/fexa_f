@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ChevronLeft,
   ChevronRight,
@@ -10,6 +10,7 @@ import {
   Workflow,
 } from "lucide-react";
 
+import MotionToggle from "../ui/MotionToggle";
 import Reveal from "../common/Reveal";
 import Eyebrow from "../common/Eyebrow";
 
@@ -58,49 +59,35 @@ const SMALL_TESTIMONIALS = [
 function TestimonialsSection() {
   const [index, setIndex] = useState(0);
   const [direction, setDirection] = useState(1);
-  const timerRef = useRef(null);
-
-  const startAutoPlay = () => {
-    clearInterval(timerRef.current);
-
-    timerRef.current = setInterval(() => {
-      setDirection(1);
-      setIndex(
-        (current) =>
-          (current + 1) % FEATURED_TESTIMONIALS.length
-      );
-    }, 5000);
-  };
+  const [paused, setPaused] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [reduced, setReduced] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const stopped = paused || hovered || focused || reduced;
 
   useEffect(() => {
-    startAutoPlay();
-
-    return () => {
-      clearInterval(timerRef.current);
-    };
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReduced(media.matches);
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
   }, []);
 
-  const go = (dir) => {
-    clearInterval(timerRef.current);
+  useEffect(() => {
+    if (stopped) return;
+    const timer = setInterval(() => {
+      setDirection(1);
+      setIndex(current => (current + 1) % FEATURED_TESTIMONIALS.length);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [stopped, index]);
 
+  const go = dir => {
     setDirection(dir);
-
-    setIndex(
-      (current) =>
-        (current + dir + FEATURED_TESTIMONIALS.length) %
-        FEATURED_TESTIMONIALS.length
-    );
-
-    startAutoPlay();
+    setIndex(current => (current + dir + FEATURED_TESTIMONIALS.length) % FEATURED_TESTIMONIALS.length);
   };
-
-  const selectSlide = (newIndex) => {
-    clearInterval(timerRef.current);
-
+  const selectSlide = newIndex => {
     setDirection(newIndex > index ? 1 : -1);
     setIndex(newIndex);
-
-    startAutoPlay();
   };
 
   const getOffset = (slideIndex) => {
@@ -114,7 +101,8 @@ function TestimonialsSection() {
   };
 
   return (
-    <section className="testimonials-premium-section">
+    <section className="testimonials-premium-section" data-paused={stopped}>
+
       {/* Background atmosphere */}
 
       <div className="testimonial-orb testimonial-orb-one" />
@@ -154,7 +142,7 @@ function TestimonialsSection() {
         {/* FEATURED CAROUSEL */}
 
         <Reveal delay={200}>
-          <div className="testimonial-carousel-wrapper">
+          <div className="testimonial-carousel-wrapper" onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)} onFocusCapture={() => setFocused(true)} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false); }}>
             {/* Ambient glow */}
 
             <div className="testimonial-carousel-glow" />
@@ -180,6 +168,7 @@ function TestimonialsSection() {
                 return (
                   <div
                     key={testimonial.name}
+                    aria-hidden={!isActive}
                     className={`testimonial-slide ${
                       isActive
                         ? "testimonial-slide-active"
@@ -292,6 +281,7 @@ function TestimonialsSection() {
                   type="button"
                   onClick={() => selectSlide(i)}
                   aria-label={`Go to testimonial ${i + 1}`}
+                  aria-current={i === index ? "true" : undefined}
                   className={`testimonial-dot ${
                     i === index
                       ? "testimonial-dot-active"
@@ -315,6 +305,7 @@ function TestimonialsSection() {
           </div>
         </Reveal>
 
+        <MotionToggle paused={paused} onToggle={() => setPaused(value => !value)} label="testimonials" />
         {/* SMALL TESTIMONIALS */}
 
         <div className="testimonial-mini-slider">
@@ -326,7 +317,7 @@ function TestimonialsSection() {
         return (
           <div
             className="testimonial-mini-slide"
-            key={`${testimonial.name}-${i}`}
+            key={`${testimonial.name}-${i}`} aria-hidden={i >= SMALL_TESTIMONIALS.length || undefined}
           >
             <div className="testimonial-mini-card">
               <div className="testimonial-mini-top">

@@ -1,0 +1,28 @@
+.logo-marquee {
+          animation: logo-slide-right 18s linear infinite;
+          will-change: transform;
+        }
+
+        @keyframes logo-slide-right {
+          from {
+            transform: translateX(-50%);
+          }
+
+          to {
+            transform: translateX(0);
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .logo-marquee {
+            animation: none;
+            transform: translateX(0);
+          }
+        }
+
+.fx-logo-section[data-paused="true"] .logo-marquee { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .fx-logo-section .logo-marquee { width: 100%; }
+  .fx-logo-section .logo-marquee > div:first-child { flex-wrap: wrap; justify-content: center; flex-shrink: 1; gap: 12px; }
+  .fx-logo-section .logo-marquee > div[aria-hidden="true"] { display: none; }
+}
