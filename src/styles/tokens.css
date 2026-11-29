@@ -1,0 +1,35 @@
+:root {
+  color-scheme: light;
+  --fexa-bg: #ffffff;
+  --fexa-bg-2: #fcfdfd;
+  --fexa-card: rgba(252, 253, 253, 0.84);
+  --fexa-card-soft: rgba(252, 253, 253, 0.7);
+
+  --fexa-green: #059669;
+  --fexa-green-bright: #10b981;
+  --fexa-green-soft: #34d399;
+
+  --fexa-text: #0f172a;
+  --fexa-muted: #64748b;
+
+  --fexa-border: rgba(15, 23, 42, 0.089);
+  --fexa-green-border: rgba(5, 150, 105, 0.216);
+  --fexa-brand-ink: #047857;
+  --fexa-ink-secondary: #475569;
+  --fexa-surface-soft: #f0fdf7;
+  --fexa-control-border: #cbd5e1;
+  --fexa-radius-card: 20px;
+  --fexa-radius-button: 999px;
+  --fexa-container: 1200px;
+  --fexa-gutter: clamp(16px, 4vw, 32px);
+  --fexa-section-space: clamp(56px, 8vw, 96px);
+  --fexa-space-2: 8px;
+  --fexa-space-3: 12px;
+  --fexa-space-4: 16px;
+  --fexa-space-6: 24px;
+  --fexa-space-8: 32px;
+  --fexa-space-12: 48px;
+  --fexa-heading-size: clamp(32px, 4.5vw, 56px);
+  --fexa-hero-size: clamp(36px, 6.2vw, 76px);
+  --fexa-shadow-card: 0 16px 48px rgba(15, 23, 42, .07);
+}

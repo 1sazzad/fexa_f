@@ -1,57 +1,25 @@
-import { ArrowRight, Check } from "lucide-react";
-import Reveal from "../common/Reveal";
-import Eyebrow from "../common/Eyebrow";
+import { ArrowRight } from "lucide-react";
+import Section from "../ui/Section";
+import SectionHeading from "../ui/SectionHeading";
+import Card from "../ui/Card";
+import Button from "../ui/Button";
 import SalesButton from "../common/SalesButton";
+import { ROUTES, SALES_URL, TRIAL_URL } from "../../config/routes";
 
-function FinalCta() {
+export default function FinalCta() {
   return (
-    <section className="relative overflow-hidden bg-slate-950 py-24 text-center">
-      <div
-        className="pointer-events-none absolute inset-0 opacity-[0.12]"
-        style={{
-          backgroundImage: "radial-gradient(circle, rgba(52,211,153,0.5) 1px, transparent 1px)",
-          backgroundSize: "26px 26px",
-          animation: "panGrid 18s linear infinite",
-        }}
-      />
-      <div className="relative mx-auto max-w-2xl px-6">
-        <Reveal>
-          <div className="rounded-3xl border border-emerald-500/25 bg-gradient-to-br from-emerald-50 to-white px-6 py-12 sm:px-14">
-            <Eyebrow>Ready to grow?</Eyebrow>
-            <h2 className="fexa-title fexa-title-center">
-<span>Let AI handle the</span>
-<strong>repetitive work.</strong>
-</h2>
-            <p className="mx-auto mt-4 max-w-md text-sm text-slate-400">
-              Save time, reduce costs and scale your business with Fexa Agent. Get started today and
-              see the difference.
-            </p>
-            <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
-              <SalesButton>
-                Book a Demo <ArrowRight size={16} />
-              </SalesButton>
-              <SalesButton trial>Start Free Trial</SalesButton>
-            </div>
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-slate-500">
-              <span className="flex items-center gap-1.5">
-                <Check size={14} className="text-emerald-400" /> No credit card required
-              </span>
-              <span className="flex items-center gap-1.5">
-                <Check size={14} className="text-emerald-400" /> Setup in minutes
-              </span>
-              <span className="flex items-center gap-1.5">
-                <Check size={14} className="text-emerald-400" /> Cancel anytime
-              </span>
-            </div>
-          </div>
-        </Reveal>
-      </div>
-    </section>
+    <Section aria-labelledby="final-cta-title">
+      <Card className="fx-cta">
+        <SectionHeading id="final-cta-title" eyebrow="Ready to grow?"
+          title="Let AI handle the" accent="repetitive work."
+          description="Explore how Fexa can support your team's customer conversations, recruitment and voice workflows." />
+        <div className="fx-actions">
+          <SalesButton design>Book a Demo <ArrowRight size={16} aria-hidden="true" /></SalesButton>
+          {TRIAL_URL ? <SalesButton design trial variant="secondary">Start Free Trial</SalesButton> :
+            <Button variant="secondary" to={ROUTES.solutions}>Explore Solutions</Button>}
+        </div>
+        {!SALES_URL && <p className="mt-4 text-center text-sm text-slate-600">Demo booking is not available yet. Explore our agents in the meantime.</p>}
+      </Card>
+    </Section>
   );
 }
-
-/* ----------------------------------------------------------------------- */
-/*  Footer                                                                    */
-/* ----------------------------------------------------------------------- */
-
-export default FinalCta;

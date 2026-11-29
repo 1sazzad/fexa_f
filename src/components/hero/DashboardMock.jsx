@@ -16,14 +16,14 @@ const CHANNEL_ICONS = [FacebookIcon, InstagramIcon, MessageCircle, MessageCircle
 function DashboardMock() {
   const [step, setStep] = useState(0);
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const id = setInterval(() => setStep((s) => (s + 1) % 4), 1600);
     return () => clearInterval(id);
   }, []);
 
   return (
     <div
-      className="relative mx-auto mt-14 max-w-5xl overflow-hidden rounded-2xl border border-white/10 bg-white shadow-[0_40px_120px_-40px_rgba(16,185,129,0.35)]"
-      style={{ animation: "floaty 7s ease-in-out infinite" }}
+      className="relative mx-auto max-w-6xl overflow-hidden rounded-2xl border border-white/10 bg-white shadow-[0_40px_120px_-40px_rgba(16,185,129,0.35)]"
     >
       <div className="grid grid-cols-[54px_1fr] sm:grid-cols-[190px_1fr]">
         {/* sidebar */}
