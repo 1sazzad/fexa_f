@@ -23,9 +23,9 @@ function DashboardMock() {
 
   return (
     <div
-      className="relative mx-auto max-w-6xl overflow-hidden rounded-2xl border border-white/10 bg-white shadow-[0_40px_120px_-40px_rgba(16,185,129,0.35)]"
+      className="relative mx-auto mt-10 max-w-6xl overflow-hidden rounded-2xl border border-white/10 bg-white shadow-[0_40px_120px_-40px_rgba(16,185,129,0.35)]"
     >
-      <div className="grid grid-cols-[54px_1fr] sm:grid-cols-[190px_1fr]">
+      <div className="grid grid-cols-[44px_minmax(0,1fr)] sm:grid-cols-[190px_minmax(0,1fr)]">
         {/* sidebar */}
         <div className="flex flex-col gap-1 border-r border-white/10 bg-slate-50/80 p-3 text-xs text-slate-400">
           <div className="mb-3 hidden items-center gap-2 px-1 sm:flex">
@@ -68,7 +68,7 @@ function DashboardMock() {
             <Bell size={14} className="text-slate-500" />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-[1fr_1.2fr]">
+          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
             <div className="border-b border-white/10 p-3 sm:border-b-0 sm:border-r">
               <div className="mb-2 flex items-center justify-between px-1">
                 <span className="text-xs font-semibold text-slate-900">Inbox</span>

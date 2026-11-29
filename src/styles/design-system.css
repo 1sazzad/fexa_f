@@ -91,3 +91,27 @@
   .fx-hero-preview *, .fx-hero-preview *::before, .fx-hero-preview *::after { animation: none !important; }
   html { scroll-behavior: auto; }
 }
+
+/* Preserve the original brand details while improving responsive flow. */
+.fx-original-hero { padding-top: clamp(110px, 11vw, 150px); }
+.fx-original-hero .fexa-title-lg.fexa-title-center { font-size: clamp(34px, 6vw, 78px) !important; }
+.fx-hero-scribble { display: block; width: 100%; text-align: center; margin-top: 4px; }
+.fx-typewriter { display: inline-grid; vertical-align: baseline; max-width: 100%; }
+.fx-typewriter > span { grid-area: 1 / 1; }
+.fx-typewriter-reserve { visibility: hidden; }
+.fx-typewriter-static { display: none; }
+.fx-footer-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--fexa-ink-secondary); font-size: 14px; }
+a.fx-footer-link:hover { color: var(--fexa-brand-ink); }
+.fx-footer-social { display: inline-grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--fexa-border); border-radius: 50%; }
+.fx-footer-link:focus-visible, .premium-button:focus-visible { outline: 3px solid var(--fexa-brand-ink); outline-offset: 3px; }
+@media (min-width: 1024px) {
+  .fx-hero-scribble { position: absolute; right: -16px; top: -56px; width: auto; }
+}
+@media (max-width: 480px) {
+  .fx-original-hero .premium-button, .fx-preserved-actions .premium-button { width: 100%; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fx-typewriter-motion, .fx-typewriter-reserve { display: none; }
+  .fx-typewriter-static { display: inline; }
+  .fexa-title strong, .premium-button::before, .fx-original-hero * { animation: none !important; }
+}

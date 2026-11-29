@@ -5,6 +5,8 @@ function TypewriterText({ text, speed = 120, deleteSpeed = 70, pause = 1800 }) {
   const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
+    // Respect reduced-motion preferences without hiding the headline.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let timer;
 
     if (!isDeleting && displayText === text) {
@@ -27,9 +29,10 @@ function TypewriterText({ text, speed = 120, deleteSpeed = 70, pause = 1800 }) {
   }, [displayText, isDeleting, text, speed, deleteSpeed, pause]);
 
   return (
-    <span className="inline-block">
-      {displayText}
-      <span className="typewriter-cursor">|</span>
+    <span className="fx-typewriter" aria-label={text}>
+      <span className="fx-typewriter-reserve" aria-hidden="true">{text}|</span>
+      <span className="fx-typewriter-motion" aria-hidden="true">{displayText}<span className="typewriter-cursor">|</span></span>
+      <span className="fx-typewriter-static" aria-hidden="true">{text}</span>
     </span>
   );
 }

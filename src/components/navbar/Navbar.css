@@ -112,10 +112,10 @@ header.fx-navbar::before { content: none; }
   .fx-nav-brand img { max-width: 86px; }
   .fx-nav-mobile { padding: 12px; }
 }
-@media (min-width: 600px) and (max-width: 1199px) {
+@media (min-width: 600px) and (max-width: 1359px) {
   .fx-nav-platform { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (min-width: 1200px) {
+@media (min-width: 1360px) {
   .fx-nav-shell { padding-inline: 18px 10px; }
   .fx-nav-toggle, .fx-nav-mobile { display: none; }
   .fx-nav-desktop { display: flex; align-items: center; gap: clamp(4px, 1vw, 18px); }
@@ -153,3 +153,9 @@ header.fx-navbar::before { content: none; }
 
 .fx-nav-platform-link[aria-disabled="true"] { opacity: .75; cursor: default; }
 .fx-nav-platform-link[aria-disabled="true"]:hover { background: transparent; color: var(--fexa-text); }
+
+.fx-nav-link[aria-disabled="true"] { cursor: default; color: var(--fexa-ink-secondary); }
+.fx-nav-link[aria-disabled="true"]:hover { background: transparent; }
+.fx-nav-demo { min-height: 44px; justify-content: center; }
+.fx-nav-desktop-actions .fx-nav-demo { padding-inline: 12px; white-space: nowrap; }
+.fx-nav-mobile .fx-nav-demo { width: 100%; }
