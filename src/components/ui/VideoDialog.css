@@ -1,0 +1,10 @@
+/* Native dialog provides modal focus and Escape handling. */
+.fx-video-dialog { width: min(900px, calc(100% - 24px)); max-width: none; max-height: calc(100dvh - 24px); margin: auto; padding: 0; border: 1px solid var(--fexa-control-border); border-radius: var(--fexa-radius-card); background: white; color: var(--fexa-text); overflow: auto; }
+.fx-video-dialog::backdrop { background: rgba(15, 23, 42, .72); }
+.fx-video-dialog-content { padding: clamp(12px, 3vw, 24px); }
+.fx-video-dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.fx-video-dialog-header h2 { font-size: clamp(16px, 3vw, 22px); font-weight: 650; overflow-wrap: anywhere; }
+.fx-video-close { display: grid; place-items: center; flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; background: var(--fexa-surface-soft); }
+.fx-video-close:focus-visible { outline: 3px solid var(--fexa-brand-ink); outline-offset: 2px; }
+.fx-video-dialog video { display: block; width: 100%; max-height: 70dvh; background: #0f172a; border-radius: 12px; }
+.fx-video-message { padding: 24px 8px; color: var(--fexa-ink-secondary); line-height: 1.6; }
